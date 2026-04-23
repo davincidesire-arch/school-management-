@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "student": {
+      "title": "Student",
+      "description": "A student profile within the school.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "grade": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "guardianPhone": { "type": "string" }
+      },
+      "required": ["name", "grade"]
+    },
+    "attendance": {
+      "title": "Attendance Record",
+      "description": "Daily attendance status for a student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] }
+      }
+    },
+    "fee_transaction": {
+      "title": "Fee Transaction",
+      "description": "A record of a fee payment or pending charge.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["paid", "pending", "overdue"] },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "paidDate": { "type": "string", "format": "date-time" }
+      }
+    },
+    "diary_entry": {
+      "title": "Class Diary Entry",
+      "description": "Daily notes for a specific class.",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "teacher_schedule": {
+      "title": "Teacher Schedule",
+      "description": "Teaching assignments and timing.",
+      "type": "object",
+      "properties": {
+        "teacherName": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "dayOfWeek": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "students": { "schema": "student", "description": "Global student registry" },
+    "attendance": { "schema": "attendance", "description": "Attendance history" },
+    "fees": { "schema": "fee_transaction", "description": "Financial records" },
+    "diary": { "schema": "diary_entry", "description": "Daily class activities" },
+    "schedules": { "schema": "teacher_schedule", "description": "Class and teacher timing" }
+  }
+}

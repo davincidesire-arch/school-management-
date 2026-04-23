@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1e293b;
+  --color-accent: #3b82f6;
+  --color-bg-main: #f8fafc;
+  --color-text-main: #334155;
+  --color-text-muted: #64748b;
+  --color-border-main: #e2e8f0;
+  
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-main antialiased font-sans;
+  }
+}
+
+@layer components {
+  .nav-item {
+    @apply flex items-center gap-3 py-3 px-6 text-sm transition-colors cursor-pointer text-slate-400 hover:bg-white/5;
+  }
+  
+  .nav-item-active {
+    @apply bg-slate-700 text-white border-l-4 border-accent;
+  }
+  
+  .stat-card {
+    @apply bg-white border border-border-main p-4 rounded-xl shadow-sm;
+  }
+  
+  .data-card {
+    @apply bg-white border border-border-main rounded-xl shadow-sm overflow-hidden flex flex-col;
+  }
+}
